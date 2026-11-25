@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller
+build/
+dist/
+release/
+
+# Local user data (never publish personal paths/logs/notes)
+config.json
+layout.json
+notes.txt
+*.log
+*.bad
+
+# Editors
+.idea/
+.vscode/
