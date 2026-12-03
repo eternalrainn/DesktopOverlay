@@ -1,5 +1,7 @@
 # Desktop Overlay
 
+**English** · [Русский](README.ru.md)
+
 A minimal glassmorphism desktop overlay for Windows 10/11. Clock, system
 metrics, media controls, a dock and quick notes live on the wallpaper layer:
 above your background, behind every normal window, and untouched by `Win+D`.
@@ -21,13 +23,13 @@ no personal desktop data and can be regenerated after visual changes.
 
 ---
 
-Минималистичный desktop-оверлей в стиле Glassmorphism / Monochrome для Windows.
-Часы, системные метрики, медиа, док-бар и заметки живут поверх обоев, но позади
-всех обычных окон и не сворачиваются по `Win+D`.
+A minimalist Glassmorphism / Monochrome desktop overlay for Windows. Clock,
+system metrics, media, a dock and notes live above the wallpaper but behind all
+regular windows, and do not collapse on `Win+D`.
 
-## Запуск
+## Running
 
-Нужны Windows 10/11 и Python 3.12+.
+Requires Windows 10/11 and Python 3.12+.
 
 ```powershell
 git clone https://github.com/eternalrainn/DesktopOverlay.git
@@ -36,29 +38,29 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Или готовый билд: соберите его по разделу «Сборка» и запустите
+Or use a prebuilt binary: build it as described in [Build](#build) and run
 `dist\DesktopOverlay\DesktopOverlay.exe`.
 
-Готовая portable-сборка для Windows 10/11 лежит в разделе **Releases**:
-распакуйте архив и запустите `DesktopOverlay.exe`. При первом запуске рядом
-появится `config.json` с настройками по умолчанию.
+A ready portable build for Windows 10/11 is available under **Releases**:
+unzip the archive and run `DesktopOverlay.exe`. On first launch a `config.json`
+with default settings appears next to it.
 
-## Файлы данных
+## Data files
 
-Рядом с `main.py` (или рядом с exe после сборки):
+Next to `main.py` (or next to the exe after building):
 
-| Файл | Назначение |
+| File | Purpose |
 | --- | --- |
-| `config.json` | пути к программам док-бара, интервалы опроса, порог предупреждения о диске, шрифт, видимость виджетов, оформление, горячие клавиши |
-| `layout.json` | координаты виджетов и состояние блокировки перемещения |
-| `notes.txt` | содержимое блока быстрых заметок (автосохранение) |
-| `overlay.log` | журнал работы |
+| `config.json` | dock app paths, polling intervals, disk warning threshold, font, widget visibility, appearance, hotkeys |
+| `layout.json` | widget coordinates and drag-lock state |
+| `notes.txt` | quick notes content (autosaved) |
+| `overlay.log` | runtime log |
 
-При первом запуске `config.json` создаётся автоматически: нейтральный док
-(браузер, проводник, терминал), автозапуск выключен. Всё остальное можно
-включить из меню в трее.
+On first launch `config.json` is created automatically: a neutral dock
+(browser, explorer, terminal), autostart off. Everything else can be enabled
+from the tray menu.
 
-### Пример записи приложения в `config.json`
+### Example app entry in `config.json`
 
 ```json
 "browser": {
@@ -67,19 +69,19 @@ python main.py
 }
 ```
 
-Поддерживаются переменные окружения (`%LOCALAPPDATA%`) и аргументы.
-Если путь не найден, оверлей пробует значения из `app_fallbacks`, а затем
-показывает уведомление в трее.
+Environment variables (`%LOCALAPPDATA%`) and arguments are supported. If the
+path is not found, the overlay tries the values from `app_fallbacks` and then
+shows a tray notification.
 
-### Своя иконка для дока
+### Custom dock icon
 
-Квадратные логотипы плохо смотрятся в круглых кнопках дока, поэтому любому
-приложению можно подставить отдельный файл иконки:
+Square logos look bad in round dock buttons, so any app can get its own icon
+file:
 
 ```json
 {
   "id": "terminal",
-  "name": "Терминал",
+  "name": "Terminal",
   "path": "explorer.exe",
   "args": ["shell:AppsFolder\\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App"],
   "icon": "assets/opencode.png",
@@ -87,27 +89,28 @@ python main.py
 }
 ```
 
-- `icon` — PNG/SVG/ICO относительно папки с `config.json` (или абсолютный путь);
-  без этого поля берётся системная иконка приложения.
-- `icon_scale` — масштаб значка внутри круга, `0.5`–`1.5` (по умолчанию `1.0`).
-- `args` с `shell:AppsFolder\...` запускают UWP-приложения по их AUMID.
-- В комплекте есть примеры: `assets/opencode.png` — круглая версия логотипа
-  OpenCode и `assets/opencode-glyph.png` — крупный белый знак без подложки.
+- `icon` — PNG/SVG/ICO relative to the `config.json` folder (or an absolute
+  path); without it the system app icon is used.
+- `icon_scale` — icon scale inside the circle, `0.5`–`1.5` (default `1.0`).
+- `args` with `shell:AppsFolder\...` launch UWP apps by their AUMID.
+- Examples are included: `assets/opencode.png` — a round version of the
+  OpenCode logo, and `assets/opencode-glyph.png` — a large white glyph without
+  a background.
 
-## Горячие клавиши
+## Hotkeys
 
-Глобальные сочетания работают, даже когда оверлей закрыт другими окнами.
-Они задаются в `config.json` в объекте `hotkeys`; пустая строка отключает
-конкретное сочетание.
+Global shortcuts work even when the overlay is covered by other windows. They
+are set in `config.json` under `hotkeys`; an empty string disables a specific
+shortcut.
 
-| Действие | По умолчанию | Ключ |
+| Action | Default | Key |
 | --- | --- | --- |
-| Скрыть/показать оверлей | `Ctrl+Alt+O` | `toggle_overlay` |
-| Блокировка перемещения | `Ctrl+Alt+L` | `toggle_lock` |
-| Сбросить расположение | `Ctrl+Alt+Shift+R` | `reset_layout` |
-| Медиа: пауза/воспроизведение | `Ctrl+Alt+Space` | `media_toggle` |
-| Медиа: следующий трек | `Ctrl+Alt+Right` | `media_next` |
-| Медиа: предыдущий трек | `Ctrl+Alt+Left` | `media_previous` |
+| Hide/show overlay | `Ctrl+Alt+O` | `toggle_overlay` |
+| Lock position | `Ctrl+Alt+L` | `toggle_lock` |
+| Reset layout | `Ctrl+Alt+Shift+R` | `reset_layout` |
+| Media: play/pause | `Ctrl+Alt+Space` | `media_toggle` |
+| Media: next track | `Ctrl+Alt+Right` | `media_next` |
+| Media: previous track | `Ctrl+Alt+Left` | `media_previous` |
 
 ```json
 "hotkeys": {
@@ -120,27 +123,27 @@ python main.py
 }
 ```
 
-Поддерживаются модификаторы `Ctrl`, `Alt`, `Shift`, `Win`, клавиши `A–Z`,
-`0–9`, `F1–F24`, а также `Space`, `Tab`, `Enter`, `Insert`, `Delete`, `Home`,
-`End`, `PageUp`, `PageDown` и стрелки. Модификатор обязателен. Если сочетание
-уже занято другой программой, оно пропускается: причина попадает в
-`overlay.log` и во всплывающее уведомление, а активные сочетания перечислены
-в трее в меню **«Горячие клавиши»**. Медиа-хоткеи управляют текущей сессией
-SMTC независимо от того, виден ли оверлей.
+Modifiers `Ctrl`, `Alt`, `Shift` and `Win` are supported, along with the keys
+`A–Z`, `0–9`, `F1–F24`, `Space`, `Tab`, `Enter`, `Insert`, `Delete`, `Home`,
+`End`, `PageUp`, `PageDown` and the arrow keys. A modifier is required. If a
+combination is already taken by another app, it is skipped: the reason goes to
+`overlay.log` and a toast notification, and the active shortcuts are listed in
+the tray under **Hotkeys**. Media hotkeys control the current SMTC session
+regardless of whether the overlay is visible.
 
-## Оформление
+## Appearance
 
-Тема, прозрачность и акцент переключаются на лету из трея:
-**«Оформление» → «Тема» / «Прозрачность» / «Акцент»**. Перезапуск не нужен —
-карточки, меню, ползунки и иконки перекрашиваются сразу, а выбор сохраняется
-в `config.json`.
+Theme, opacity and accent switch live from the tray:
+**Appearance → Theme / Opacity / Accent**. No restart is needed — cards, menus,
+sliders and icons recolor immediately, and the choice is saved to
+`config.json`.
 
-| Параметр | Значения | По умолчанию |
+| Setting | Values | Default |
 | --- | --- | --- |
 | `theme` | `dark`, `light` | `dark` |
 | `opacity` | `50`, `60`, `70`, `80`, `90`, `100`% | `0.8` |
 | `accent` | `#8AB4F8`, `#8FE3C0`, `#C3A6FF`, `#FFC77D`, `#E6E7EE`, `#7D838C`, `#474C55`, `#000000` | `#8AB4F8` |
-| `opacity_overrides` | карточка → `0.5`…`1.0` | нет |
+| `opacity_overrides` | card → `0.5`…`1.0` | none |
 
 ```json
 "appearance": {
@@ -153,134 +156,137 @@ SMTC независимо от того, виден ли оверлей.
 }
 ```
 
-Прозрачность меняет только подложку карточек: текст и иконки остаются
-непрозрачными и читаемыми. Уровень из трея — общий для всех карточек; чтобы
-сделать одну карточку плотнее или прозрачнее, нажмите на неё правой кнопкой и
-выберите **«Прозрачность карточки»**. Пункт **«Как у остальных карточек»**
-возвращает общий уровень. Индивидуальные значения сохраняются в
-`opacity_overrides` и переживают перезапуск. Акцент используется для активных
-кнопок медиа, заполнения ползунков, рамки поля заметок и индикаторов
-запущенных приложений в доке. Для светлой темы в списке есть нейтральные
-**Серый**, **Тёмно-серый** и **Чёрный** — они остаются заметными на белых
-карточках, в отличие от почти белого **Монохрома**.
+Opacity only changes the card background: text and icons stay opaque and
+readable. The tray level is shared by all cards; to make one card denser or
+more transparent, right-click it and choose **Card opacity**. The **Same as
+other cards** item restores the shared level. Per-card values are saved in
+`opacity_overrides` and survive restarts. The accent is used for active media
+buttons, slider fills, the notes field border and running-app indicators in the
+dock. For the light theme the list includes neutral **Gray**, **Dark gray** and
+**Black** — they stay visible on white cards, unlike the near-white
+**Monochrome**.
 
-## Метрики
+## Metrics
 
-Карточка метрик показывает CPU, RAM, скорость сети и свободное место на `C:`.
-CPU, RAM и сеть рисуются компактными спарклайнами: история примерно за минуту
-при интервале опроса 1.5 с. Для сети график показывает суммарный трафик, а
-значения `↓`/`↑` — текущие скорости в МБ/с. Диск подсвечивается оранжевым,
-когда свободного места меньше `disk_warning_gb`.
+The metrics card shows CPU, RAM, network speed and free space on `C:`. CPU, RAM
+and network are drawn as compact sparklines: about a minute of history at a
+1.5 s polling interval. For network the graph shows total traffic, while `↓`/`↑`
+are the current speeds in MB/s. The disk is highlighted orange when free space
+drops below `disk_warning_gb`.
 
-## Управление
+## Controls
 
-- Перетаскивайте карточку за любое пустое место или подпись.
-- Кнопки, текстовое поле заметок и ползунки не инициируют перетаскивание.
-- Иконка в трее: блокировка перемещения, перезагрузка конфигурации, выход.
-- В меню трея есть пункт **«Сбросить расположение»** — возвращает все виджеты
-  на стандартные места (с подтверждением).
-- В меню трея есть пункт **«Виджеты»** — можно скрыть или вернуть часы, метрики,
-  заметки, медиа и док. Состояние сохраняется в `config.json` (`visible_widgets`)
-  и переживает перезапуск.
-- В меню трея есть **«Оформление»** — тёмная/светлая тема, прозрачность 50–100%
-  и восемь акцентов, включая серый, тёмно-серый и чёрный для светлой темы.
-  Изменения применяются мгновенно.
-- Правый клик по карточке открывает **«Прозрачность карточки»**: можно задать
-  индивидуальный уровень или вернуть общий. Настройка сохраняется в `config.json`.
-- Изменения `config.json` и `layout.json` применяются пунктом «Перезагрузить конфиг».
-- Иконки дока переставляются перетаскиванием: потяните иконку влево или вправо,
-  остальные сдвигаются на лету, а новый порядок сразу сохраняется в `config.json`.
-  Обычный клик по иконке по-прежнему запускает приложение или переводит окно в фокус.
-- Кнопки медиа и док-бара проявляют фон при наведении и слегка сжимаются при нажатии;
-  карточка при перетаскивании слегка всплывает: подложка и рамка становятся ярче,
-  а содержимое сдвигается на пару пикселей.
-- Обложка и текст трека меняются с коротким fade (~220 мс суммарно).
-- Ползунок движется локально каждые 100 мс во время воспроизведения и синхронизируется
-  с SMTC по мере поступления данных; ручная перемотка сразу применяет новую позицию.
-  При захвате ручка ползунка увеличивается, подсвечивается акцентом и мягко возвращается
-  после отпускания; на краях шкалы (0% и 100%) она остаётся целиком видимой.
-  Перемотка в самое начало перезапускает трек с нуля.
-- Повторный клик по иконке док-бара переводит уже открытое окно приложения в фокус
-  вместо запуска дубликата. Для UWP-записей можно задать `window_title`, для обычных
-  exe — `window_process`.
-- Панель дока расширяется и сжимается по числу иконок симметрично относительно
-  своего центра, а не в одну сторону; новый размер сохраняется в `layout.json`.
-  Сброс и перезагрузка раскладки тоже сохраняют центр панели, даже если число
-  иконок успело измениться.
-- Второй запуск приложения невозможен: уже работающий экземпляр определяется по
-  именованному мьютексу, повторный запуск показывает сообщение и завершается.
-- В меню трея есть **«О программе»** с версией; версия задаётся в `APP_VERSION`
-  (`overlay/config.py`).
+- Drag a card by any empty spot or its caption.
+- Buttons, the notes text field and sliders do not start a drag.
+- Tray icon: lock position, reload configuration, quit.
+- The tray has a **Reset layout** item — returns all widgets to their default
+  positions (with confirmation).
+- The tray has a **Widgets** item — hide or restore the clock, metrics, notes,
+  media and dock. The state is saved in `config.json` (`visible_widgets`) and
+  survives restarts.
+- The tray has **Appearance** — dark/light theme, 50–100% opacity and eight
+  accents, including gray, dark gray and black for the light theme. Changes
+  apply instantly.
+- Right-clicking a card opens **Card opacity**: set an individual level or
+  return to the shared one. The setting is saved in `config.json`.
+- Changes to `config.json` and `layout.json` are applied with **Reload
+  config**.
+- Dock icons are reordered by dragging: pull an icon left or right, the others
+  shift live, and the new order is saved to `config.json` immediately. A normal
+  click still launches the app or focuses its window.
+- Media and dock buttons reveal a background on hover and shrink slightly on
+  press; a dragged card lifts slightly: its background and border brighten and
+  the content shifts a couple of pixels.
+- Artwork and track text change with a short fade (~220 ms total).
+- The slider moves locally every 100 ms during playback and syncs with SMTC as
+  data arrives; a manual seek applies the new position immediately. While
+  grabbed, the handle grows, highlights with the accent and eases back after
+  release; at the edges (0% and 100%) it stays fully visible. Seeking to the
+  very beginning restarts the track from zero.
+- Clicking a dock icon again focuses the already open window instead of
+  launching a duplicate. For UWP entries you can set `window_title`, for
+  regular exes — `window_process`.
+- The dock panel expands and shrinks around its center as icons are added or
+  removed, rather than to one side; the new size is saved in `layout.json`.
+  Resetting and reloading the layout also keep the panel center, even if the
+  icon count changed in the meantime.
+- A second instance cannot run: an already running instance is detected via a
+  named mutex, and a repeated launch shows a message and exits.
+- The tray has an **About** item with the version; the version is set in
+  `APP_VERSION` (`overlay/config.py`).
 
-## Надёжность
+## Reliability
 
-- Повреждённый `config.json` или `layout.json` не затирается молча: рядом
-  сохраняется копия `*.bad`, загружаются значения по умолчанию, а в трее
-  появляется уведомление.
-- `layout.json` хранит размер экрана. При смене разрешения, монитора или DPI
-  виджеты сохраняют привязку к краям/центру и всегда остаются в пределах
-  ближайшего экрана; раскладка пересчитывается автоматически.
-- `overlay.log` ротируется (512 КБ, 2 архивных копии); необработанные исключения
-  и ошибки медиа-потока пишутся в лог.
+- A corrupted `config.json` or `layout.json` is never silently overwritten: a
+  `*.bad` copy is kept next to it, defaults are loaded, and a tray notification
+  appears.
+- `layout.json` stores the screen size. When the resolution, monitor or DPI
+  changes, widgets keep their edge/center anchoring and always stay within the
+  nearest screen; the layout is recalculated automatically.
+- `overlay.log` rotates (512 KB, 2 archived copies); unhandled exceptions and
+  media stream errors are written to the log.
 
-## Тесты
+## Tests
 
-В репозитории лежат 13 регрессионных проверок (карточки, док, слайдер, темы,
-громкость, хоткеи). Они запускаются в отдельных процессах, потому что Qt
-не поддерживает несколько `QApplication` в одном интерпретаторе:
+The repository contains 13 regression checks (cards, dock, slider, themes,
+volume, hotkeys). They run in separate processes because Qt does not support
+multiple `QApplication` instances in one interpreter:
 
 ```powershell
-python tests/run_all.py          # весь набор
-python tests/run_all.py dock     # только проверки с "dock" в имени
+python tests/run_all.py          # whole suite
+python tests/run_all.py dock     # only checks with "dock" in the name
 ```
 
-Подробности и таблица покрытия — в [tests/README.md](tests/README.md).
-`test_volume_events.py` создаёт беззвучный WAV и требует аудиоустройство
-по умолчанию; остальные проверки работают без звука.
+Details and the coverage table are in [tests/README.md](tests/README.md).
+`test_volume_events.py` creates a silent WAV and requires a default audio
+device; the other checks work without sound.
 
-## Сборка
+## Build
 
 ```powershell
 pyinstaller DesktopOverlay.spec --noconfirm
 ```
 
-Конфигурация и раскладка в сборку не встраиваются: при первом запуске exe сам
-создаёт рядом с собой `config.json` со значениями по умолчанию.
+Configuration and layout are not embedded into the build: on first launch the
+exe creates its own `config.json` next to itself with default values.
 
-## Технические детали
+## Technical details
 
-- Окна — без рамки, `Qt.Tool`, `WA_TranslucentBackground`, без иконки в панели задач.
-- Через WinAPI (`Progman` → `WorkerW`) окна получают `WorkerW` в качестве нативного
-  владельца (`GWLP_HWNDPARENT`) и выстраиваются в нижней части z-порядка: выше обоев,
-  ниже иконок рабочего стола и остальных приложений.
-- Прямое `SetParent` на `WorkerW` не используется: дочерние `WS_EX_LAYERED`-окна Qt
-  не отрисовываются Windows. Владение сохраняет полупрозрачность и позволяет окнам
-  не сворачиваться по `Win+D`.
-- Прямо поверх обоев окна закрепляются через `SetWindowPos(..., HWND_BOTTOM)`;
-  `WS_EX_TOPMOST` снимается, добавляются `WS_EX_NOACTIVATE` и `WS_EX_TOOLWINDOW`.
-  Таймерного костыля со сворачиванием нет, фокус не перехватывается (кроме явного
-  клика по полю заметок).
-- Полноэкранный базовый слой имеет `WS_EX_TRANSPARENT`, поэтому клики в пустых
-  зонах проходят сквозь него к рабочему столу. Виджеты — отдельные интерактивные окна.
-- Медиа-сессии читаются через `winsdk` (`Windows.Media.Control`) в фоновом
-  asyncio-потоке; команды back/play-pause/forward и перемотка отправляются в тот же поток.
-- Обложка берётся из `thumbnail` медиа-свойств SMTC, кэшируется по названию трека
-  и рисуется квадратом со скруглёнными углами. Ползунок перемотки поддерживает
-  клик в любую точку и перетаскивание; позиция переводится в 100-наносекундные тики.
-- Громкость меняет аудиосессию текущего плеера (WASAPI). Иконка динамика следует
-  уровню мгновенно — при перетаскивании, клике по ползунку, колесе и клавишах.
-  Внешние изменения приходят push-уведомлениями `IAudioSessionEvents`, а опрос
-  раз в 250 мс остаётся страховкой.
-- Если у приложения нет собственной аудиосессии (например, UWP), карточка
-  показывает и регулирует общую громкость устройства — так же, как ползунок
-  в системном микшеере.
+- Windows are frameless, `Qt.Tool`, `WA_TranslucentBackground`, with no taskbar
+  icon.
+- Via WinAPI (`Progman` → `WorkerW`) the windows get `WorkerW` as their native
+  owner (`GWLP_HWNDPARENT`) and are placed at the bottom of the z-order: above
+  the wallpaper, below desktop icons and other apps.
+- Direct `SetParent` on `WorkerW` is not used: Qt `WS_EX_LAYERED` child windows
+  are not rendered by Windows. Ownership keeps translucency and prevents the
+  windows from collapsing on `Win+D`.
+- Right above the wallpaper the windows are pinned with
+  `SetWindowPos(..., HWND_BOTTOM)`; `WS_EX_TOPMOST` is removed, and
+  `WS_EX_NOACTIVATE` and `WS_EX_TOOLWINDOW` are added. There is no timer-based
+  collapse workaround, and focus is not captured (except for an explicit click
+  on the notes field).
+- The full-screen base layer has `WS_EX_TRANSPARENT`, so clicks on empty areas
+  pass through to the desktop. Widgets are separate interactive windows.
+- Media sessions are read via `winsdk` (`Windows.Media.Control`) in a background
+  asyncio thread; back/play-pause/forward and seek commands are sent to the same
+  thread.
+- Artwork comes from the SMTC media `thumbnail`, is cached by track title and
+  drawn as a square with rounded corners. The seek slider supports
+  click-anywhere and dragging; the position is converted to 100-nanosecond
+  ticks.
+- Volume changes the current player's audio session (WASAPI). The speaker icon
+  follows the level instantly — while dragging, clicking the slider, using the
+  wheel or keys. External changes arrive as `IAudioSessionEvents` push
+  notifications, with 250 ms polling as a fallback.
+- If an app has no audio session of its own (e.g. UWP), the card shows and
+  controls the master device volume, just like the system mixer slider.
 
-## Лицензия
+## License
 
-Проект распространяется под **GNU General Public License v3.0** — см.
+The project is distributed under the **GNU General Public License v3.0** — see
 [LICENSE](LICENSE).
 
-Этот выбор не случаен: приложение использует PyQt6, который доступен под
-GPLv3 или коммерческой лицензией Riverbank. Публикуя Desktop Overlay под
-GPLv3, мы соблюдаем условия PyQt6 и сохраняем проект свободным. Если вам нужна
-другая лицензия, замените PyQt6 на PySide6 (LGPLv3) и обновите этот файл.
+This choice is deliberate: the app uses PyQt6, which is available under GPLv3
+or a commercial Riverbank license. By publishing Desktop Overlay under GPLv3 we
+comply with PyQt6's terms and keep the project free. If you need a different
+license, replace PyQt6 with PySide6 (LGPLv3) and update this file.
